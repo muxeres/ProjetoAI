@@ -10,13 +10,13 @@ if __name__ == "__main__":
 
         #3. Generar la petición: POST
         #pregunta = input("Ingresa tu pregunta.") 
-        peticion_consulta = cliente.post("/consultas_v2", json={"pregunta": "¿Cuánto tiempo tengo para la devolucion?"})
-        #peticion_consulta = cliente.post("/consultas_v2", json={"pregunta": pregunta})
-        print("POST /consultas_v2 (con pregunta) ->", peticion_consulta.status_code, peticion_consulta.json())
+        peticion_consulta = cliente.post("/consultas", json={"pregunta": "¿Cuánto tiempo tengo para la devolucion?"})
+        #peticion_consulta = cliente.post("/consultas", json={"pregunta": pregunta})
+        print("POST /consultas (con pregunta) ->", peticion_consulta.status_code, peticion_consulta.json())
 
         #4. Generar una petición: POST mostrando error
-        peticion_consulta_vacia = cliente.post("/consultas_v2", json={"pregunta": ""})
-        print("POST /consultas_v2 (sin pregunta) ->", peticion_consulta_vacia.status_code, peticion_consulta_vacia.json())
+        peticion_consulta_vacia = cliente.post("/consultas", json={"pregunta": ""})
+        print("POST /consultas (sin pregunta) ->", peticion_consulta_vacia.status_code, peticion_consulta_vacia.json())
 
         #5. Generar una peticion "genérica"
         """

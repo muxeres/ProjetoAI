@@ -1,20 +1,20 @@
 {
   "clasificar_tema": {
     "intentos": 3,
-    "exitos": 3,
+    "exitos": 0,
     "fallos_formato": 0,
-    "errores_api": 0
+    "errores_api": 3
   },
   "clasificar_prioridad": {
     "intentos": 3,
-    "exitos": 2,
+    "exitos": 0,
     "fallos_formato": 0,
-    "errores_api": 1
+    "errores_api": 3
   },
   "clasificar_sentimiento": {
     "intentos": 3,
-    "exitos": 1,
+    "exitos": 0,
     "fallos_formato": 0,
-    "errores_api": 2
+    "errores_api": 3
   }
 }

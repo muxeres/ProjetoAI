@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <meta charset="utf-8">
 <title>Asistente de soporte</title>
 <h1>Asistente de soporte</h1>
@@ -11,4 +11,261 @@ async function preguntar() {
   const r = await fetch("/preguntar?texto=" + q);
   document.getElementById("r").textContent = JSON.stringify(await r.json(), null, 2);
 }
-</script>
+</script> -->
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente de Soporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violeta-fondo: #2E0854;
+      --violeta-card: #4C1D95;
+      --violeta-input: #3B0764;
+      --naranja: #FF6B00;
+      --naranja-hover: #FF8524;
+      --amarillo-pato: #FFD60A;
+      --blanco: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #7C3AED 0%, var(--violeta-fondo) 65%);
+      color: var(--blanco);
+      font-family: 'Fredoka', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+    }
+
+    .tarjeta {
+      width: 100%;
+      max-width: 620px;
+      background: var(--violeta-card);
+      border: 4px solid var(--amarillo-pato);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 10px 10px 0px var(--naranja);
+    }
+
+    .etiqueta-top {
+      display: inline-block;
+      background: var(--amarillo-pato);
+      color: #2E0854;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 2.1rem;
+      line-height: 1.15;
+      color: var(--blanco);
+      text-shadow: 3px 3px 0px #2E0854;
+    }
+
+    .subtitulo {
+      margin: 0 0 22px 0;
+      font-size: 1.05rem;
+      color: #F3E8FF;
+    }
+
+    .fila-input {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 3px solid var(--amarillo-pato);
+      background: var(--violeta-input);
+      color: var(--blanco);
+      font-family: inherit;
+      font-size: 1.05rem;
+      outline: none;
+    }
+
+    input::placeholder { color: #D8B4FE; }
+    input:focus { border-color: var(--naranja); }
+
+    button.btn-principal {
+      background: var(--naranja);
+      color: var(--blanco);
+      border: 3px solid var(--amarillo-pato);
+      border-radius: 16px;
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px #2E0854;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    button.btn-principal:hover {
+      background: var(--naranja-hover);
+      transform: translate(-1px, -1px);
+    }
+
+    button.btn-principal:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #2E0854;
+    }
+
+    .sugerencias {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .chip {
+      background: transparent;
+      color: var(--amarillo-pato);
+      border: 2px dashed var(--amarillo-pato);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: var(--amarillo-pato);
+      color: #2E0854;
+    }
+
+    .caja-respuesta {
+      margin-top: 24px;
+      background: var(--violeta-input);
+      border-left: 6px solid var(--naranja);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: none;
+    }
+
+    .caja-respuesta.visible { display: block; }
+
+    .texto-respuesta {
+      font-size: 1.2rem;
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+      color: var(--blanco);
+    }
+
+    .fuentes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-fuente {
+      background: var(--naranja);
+      color: var(--blanco);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .badge-error {
+      background: #DC2626;
+      color: var(--blanco);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="tarjeta">
+    <span class="etiqueta-top">SOPORTE INTELIGENTE</span>
+    <h1>Asistente de Consultas</h1>
+    <p class="subtitulo">Pregunta sobre plazos de devolución o tiempos de envío en nuestro manual.</p>
+
+    <div class="fila-input">
+      <input id="q" type="text" placeholder="Ej. ¿Cuál es el plazo para devolver?" autocomplete="off">
+      <button class="btn-principal" onclick="preguntar()">Preguntar</button>
+    </div>
+
+    <div class="sugerencias">
+      <span>Prueba rápida:</span>
+      <button class="chip" onclick="usarEjemplo('¿Cuál es el plazo de devolucion?')">Plazo de devolución</button>
+      <button class="chip" onclick="usarEjemplo('¿Cuánto tarda el envio?')">Tiempo de envío</button>
+    </div>
+
+    <section id="caja" class="caja-respuesta">
+      <p id="texto-r" class="texto-respuesta"></p>
+      <div id="fuentes-r" class="fuentes"></div>
+    </section>
+  </main>
+
+  <script>
+    const inputQ = document.getElementById("q");
+    const caja = document.getElementById("caja");
+    const textoR = document.getElementById("texto-r");
+    const fuentesR = document.getElementById("fuentes-r");
+
+    inputQ.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") preguntar();
+    });
+
+    function usarEjemplo(texto) {
+      inputQ.value = texto;
+      preguntar();
+    }
+
+    async function preguntar() {
+      const q = inputQ.value.trim();
+      if (!q) return;
+
+      caja.classList.add("visible");
+      textoR.textContent = "Consultando el manual...";
+      fuentesR.innerHTML = "";
+
+      try {
+        const res = await fetch("/preguntar?texto=" + encodeURIComponent(q));
+        const datos = await res.json();
+
+        if (!res.ok) {
+          textoR.textContent = datos.mensaje || "La consulta no cumple el formato esperado.";
+          fuentesR.innerHTML = `<span class="badge-error">Error ${res.status}</span>`;
+          return;
+        }
+
+        textoR.textContent = datos.respuesta;
+        if (datos.fuentes && datos.fuentes.length > 0) {
+          fuentesR.innerHTML = datos.fuentes
+            .map(f => `<span class="badge-fuente">Fuente: ${f}</span>`)
+            .join("");
+        } else {
+          fuentesR.innerHTML = `<span class="badge-fuente">Sin fuente documental</span>`;
+        }
+      } catch (err) {
+        textoR.textContent = "No se pudo conectar con la interfaz.";
+        fuentesR.innerHTML = `<span class="badge-error">Sin conexión</span>`;
+      }
+    }
+  </script>
+</body>
+</html>

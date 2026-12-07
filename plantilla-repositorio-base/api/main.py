@@ -27,12 +27,7 @@ def bienvenido():
 
 #Parámetro de Consulta / Query Parameter
 #http://127.0.0.1:8000/search?q=perritos
-@app.get(
-    "/search",
-    tags=["busquedas"],
-    summary="Búsqueda de término q",
-    responses={422: {"description": "Error de validacion de entrada"}},
-)
+@app.get("/search", tags=["busquedas"], summary="Búsqueda de término q")
 def search(q: str): #q = "perritos"
     """
     Recibe un término de búsqueda, y muestra las fuentes encontradas.
@@ -66,8 +61,7 @@ def consultar_v1(datos: dict): #datos = {'pregunta': '¿Cuánto tengo para hacer
         "/consultas_v2", 
         summary="Consulta de manual", 
         tags=["consultas"],
-        response_model=Respuesta,
-        responses={422: {"description": "Error de validacion de entrada"}})
+        response_model=Respuesta)
 def consultar_v2(datos: Consulta):
     #Consulta debe ser a mi cadena
     texto, fuentes = chain.invoke(datos.pregunta)
@@ -83,11 +77,7 @@ PEDIDOS = {
     "/envios/{pedido_id}",
     response_model=EstadoEnvio,
     summary="Consulta de envíos",
-    tags=["envios"],
-    responses={
-        404: {"description": "Pedido no encontrado"},
-        422: {"description": "Identificador con formato invalido"},
-    }
+    tags=["envios"]
 )
 def consultar_envio(
     #Valido que la ruta (PATH) cumpla con el patrón establecido
